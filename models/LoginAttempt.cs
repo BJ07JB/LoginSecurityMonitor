@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace LoginSecurityMonitor.models
+namespace LoginSecurityMonitor
 {
     /// <summary>
     /// This shows a login attempt taken from the login data file
@@ -67,6 +67,24 @@ namespace LoginSecurityMonitor.models
         {
             string result = Success ? "Success" : "Failed";
             return $"#{Id,-4} {Timestamp:dd/MM/yyyy HH:mm:ss} {Username,-10} {IpAddress,-15} {result}";
+        }
+
+        public void Validate()
+        {
+            if (string.IsNullOrWhiteSpace(Username))
+            {
+                throw new InvalidLoginException("Username is missing.", Id, "Username");
+            }
+
+            if (Timestamp == default(DateTime))
+            {
+                throw new InvalidLoginException("Timestamp is missing.", Id, "Timestamp");
+            }
+
+            if (!InputValidator.IsValidIP(IpAddress))
+            {
+                throw new InvalidLoginException($"IP Address '{IpAddress}' is not a valid IPv4 address", Id, "IpAddress");
+            }
         }
     }
 }

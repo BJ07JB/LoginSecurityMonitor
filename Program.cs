@@ -1,4 +1,4 @@
-﻿using LoginSecurityMonitor.models;
+﻿using LoginSecurityMonitor;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -19,7 +19,19 @@ namespace LoginSecurityMonitor
             {
                 Console.WriteLine(attempt);
             }
+
+            LoginAttempt bad = new LoginAttempt(3, "", new DateTime(2026, 6, 4), "192.168.1.31", false);
+            try
+            {
+                bad.Validate();
+            }
+            catch (InvalidLoginException ex)
+            {
+                Console.WriteLine($"Record {ex.RecordId} invalid ({ex.FieldName}): {ex.Message}");
+            }
+
             Console.ReadLine();
+
         }
     }
 }
