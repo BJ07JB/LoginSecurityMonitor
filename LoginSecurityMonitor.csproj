@@ -45,6 +45,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="models\LoginAttempt.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -54,7 +55,6 @@
   <ItemGroup>
     <Folder Include="data\" />
     <Folder Include="exceptions\" />
-    <Folder Include="models\" />
     <Folder Include="rules\" />
     <Folder Include="services\" />
     <Folder Include="utilities\" />
