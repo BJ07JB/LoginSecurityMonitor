@@ -13,9 +13,21 @@ namespace LoginSecurityMonitor
             Logger logger = Logger.GetInstance();
             logger.Log("System started");
 
-            LoginSource source = new JSONLoginSource(@"Data\logins.json");
-            List<LoginAttempt> attempts = source.LoadAttempts();
-            Console.WriteLine($"Loaded {attempts.Count} attempts.");
+            string[] files = { @"data\logins.json", @"data\logins_invalid_records.json", @"data\logins_malformed.json", @"data\nothing.json" };
+            foreach (string file in files)
+            {
+                JSONLoginSource source = new JSONLoginSource(file);
+                try
+                {
+                    List<LoginAttempt> attempts = source.LoadAttempts();
+                    Console.WriteLine($"{file}: loaded {attempts.Count}, skipped {source.SkippedRecords}");
+                }
+                catch (LoginFileException ex)
+                {
+                    Console.WriteLine($"{file}: Error {ex.Message}");
+                }
+            }
+
             Console.ReadLine();
         }
     }
