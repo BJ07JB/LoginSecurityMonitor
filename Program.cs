@@ -1,34 +1,102 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 
 namespace LoginSecurityMonitor
 {
+    /// <summary>
+    /// This is the entry point for the main menu of the Login Security Monitoring system
+    /// </summary>
     internal class Program
     {
+        private static readonly string DefaultFile = Path.Combine("Data", "logins.json");
+        private const string ReportFile = "report.txt";
+
+        private static readonly Logger logger = Logger.GetInstance();
+        private static List<LoginAttempt> attempts = new List<LoginAttempt>();
+
         static void Main(string[] args)
         {
-            Logger logger = Logger.GetInstance();
-            logger.Log("System started");
+            logger.Log("System Started.");
 
-            string[] files = { @"data\logins.json", @"data\logins_invalid_records.json", @"data\logins_malformed.json", @"data\nothing.json" };
-            foreach (string file in files)
+            bool running = true;
+            while (running)
             {
-                JSONLoginSource source = new JSONLoginSource(file);
-                try
+                ShowMenu();
+                int choice = InputValidator.MenuChoice("Please enter your choice (1 - 6) : ", 1, 6);
+                Console.WriteLine();
+
+                switch (choice)
                 {
-                    List<LoginAttempt> attempts = source.LoadAttempts();
-                    Console.WriteLine($"{file}: loaded {attempts.Count}, skipped {source.SkippedRecords}");
-                }
-                catch (LoginFileException ex)
-                {
-                    Console.WriteLine($"{file}: Error {ex.Message}");
+                    case 1:
+                        Console.WriteLine("WIP: 1");
+                        break;
+                    case 2:
+                        if (HasData()) Console.WriteLine("WIP: 2");
+                        break;
+                    case 3:
+                        if (HasData()) Console.WriteLine("WIP: 3");
+                        break;
+                    case 4:
+                        if (HasData()) Console.WriteLine("WIP: 4");
+                        break;
+                    case 5:
+                        if (HasData()) Console.WriteLine("WIP: 5");
+                        break;
+                    case 6:
+                        running = false;
+                        break;
                 }
             }
 
-            Console.ReadLine();
+            logger.Log("System Closed.");
+        }
+
+        /// <summary>
+        /// This will print the main menu
+        /// </summary>
+        private static void ShowMenu()
+        {
+            Console.WriteLine();
+            Console.WriteLine("~~~ Login Security Monitor ~~~");
+            Console.WriteLine("1) Load login data");
+            Console.WriteLine("2) Analyse login activity");
+            Console.WriteLine("3) Search login attempts");
+            Console.WriteLine("4) Sort login data");
+            Console.WriteLine("5) View security report");
+            Console.WriteLine("6) Exit");
+        }
+
+        /// <summary>
+        /// Checks whether the user has loaded login data, returns false and tells the user to do so if they haven't
+        /// </summary>
+        /// <returns>Returns true if data is loaded, false if it hasn't</returns>
+        private static bool HasData()
+        {
+            if (attempts.Count > 0)
+            {
+                return true;
+            }
+            Console.WriteLine("No login data has been loaded. Please choose option 1 first.");
+            return false;
+        }
+
+        /// <summary>
+        /// prints a list of attempts
+        /// </summary>
+        private static void PrintAttempts(List<LoginAttempt> list)
+        {
+            Console.WriteLine($"{"Id",5} {"Date/Time",-20} {"Username",-10} {"IP address",-15} Result");
+            Console.WriteLine(new string('-', 62));
+            foreach (LoginAttempt attempt in list)
+            {
+                Console.WriteLine(attempt);
+            }
+            Console.WriteLine($"({list.Count} record(s))");
         }
     }
 }

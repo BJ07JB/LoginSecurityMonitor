@@ -55,5 +55,50 @@ namespace LoginSecurityMonitor
 
             return true;
         }
+
+        /// <summary>
+        /// This will keep asking the user to enter a whole number between the minimum and maximum
+        /// </summary>
+        /// <param name="prompt">This is the prompt</param>
+        /// <param name="min">This is the minimum value</param>
+        /// <param name="max">This is the maximum value</param>
+        /// <returns>This will return the user's choice</returns>
+        public static int MenuChoice(string prompt, int min, int max)
+        {
+            while (true)
+            {
+                Console.Write(prompt);
+                string input = Console.ReadLine();
+
+                int choice;
+                if (int.TryParse(input, out choice) && choice >= min && choice <= max)
+                {
+                    return choice;
+                }
+
+                Console.WriteLine($"Invalid Option. Enter a number between {min} and {max}.");
+            }
+        }
+
+        /// <summary>
+        /// This wil keep asking the user to enter text, and then trims it down
+        /// </summary>
+        /// <param name="prompt">This is the prompt</param>
+        /// <returns>Returns the user's input and trims it down</returns>
+        public static string NotEmpty(string prompt)
+        {
+            while (true)
+            {
+                Console.Write(prompt);
+                string input = Console.ReadLine();
+
+                if (!string.IsNullOrWhiteSpace(input))
+                {
+                    return input.Trim();
+                }
+
+                Console.WriteLine("The input may not be empty. Try again.");
+            }
+        }
     }
 }
