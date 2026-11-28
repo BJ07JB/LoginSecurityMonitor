@@ -33,7 +33,7 @@ namespace LoginSecurityMonitor
                 switch (choice)
                 {
                     case 1:
-                        Console.WriteLine("WIP: 1");
+                        LoadData();
                         break;
                     case 2:
                         if (HasData()) Console.WriteLine("WIP: 2");
@@ -69,6 +69,41 @@ namespace LoginSecurityMonitor
             Console.WriteLine("4) Sort login data");
             Console.WriteLine("5) View security report");
             Console.WriteLine("6) Exit");
+        }
+
+        /// <summary>
+        /// This asks for the file path of the data they wish to load, and shows it
+        /// Also keeps the previously loaded data if loading a new one fails
+        /// </summary>
+        private static void LoadData()
+        {
+            Console.WriteLine($"Enter the path of the login file (press enter for {DefaultFile}): ");
+            string path = Console.ReadLine();
+            if (string.IsNullOrWhiteSpace(path))
+            {
+                path = DefaultFile;
+            }
+            path = path.Trim().Trim('"');
+
+            JSONLoginSource source = new JSONLoginSource(path);
+            try
+            {
+                List<LoginAttempt> loaded = source.LoadAttempts();
+                if (loaded.Count == 0)
+                {
+                    logger.LogError($"No valid login receords were found in '{path}'.");
+                    return;
+                }
+
+                attempts = loaded;
+                logger.Log($"Loaded {attempts.Count} login attempt(s) from '{path}'. {source.SkippedRecords} invalid record(s) skipped.");
+                PrintAttempts(attempts);
+            }
+            catch (LoginFileException ex)
+            {
+                logger.LogError(ex.Message);
+                Console.WriteLine("The data coudln't be loaded. Any previously loaded data has been kept.");
+            }
         }
 
         /// <summary>
