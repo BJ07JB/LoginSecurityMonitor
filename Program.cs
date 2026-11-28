@@ -1,5 +1,4 @@
-﻿using LoginSecurityMonitor;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -13,6 +12,10 @@ namespace LoginSecurityMonitor
         {
             Logger logger = Logger.GetInstance();
             logger.Log("System started");
+
+            LoginSource source = new JSONLoginSource(@"Data\logins.json");
+            List<LoginAttempt> attempts = source.LoadAttempts();
+            Console.WriteLine($"Loaded {attempts.Count} attempts.");
             Console.ReadLine();
         }
     }
