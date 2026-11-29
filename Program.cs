@@ -34,6 +34,10 @@ namespace LoginSecurityMonitor
                 {
                     case 1:
                         LoadData();
+                        foreach (SecurityAlert alert in new RepeatedFailureRule().Evaluate(attempts))
+                        {
+                            Console.WriteLine(alert);
+                        }
                         break;
                     case 2:
                         if (HasData()) Console.WriteLine("WIP: 2");
