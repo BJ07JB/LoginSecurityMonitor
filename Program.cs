@@ -34,10 +34,6 @@ namespace LoginSecurityMonitor
                 {
                     case 1:
                         LoadData();
-                        foreach (SecurityAlert alert in new RepeatedFailureRule().Evaluate(attempts))
-                        {
-                            Console.WriteLine(alert);
-                        }
                         break;
                     case 2:
                         if (HasData()) Console.WriteLine("WIP: 2");
@@ -102,6 +98,11 @@ namespace LoginSecurityMonitor
                 attempts = loaded;
                 logger.Log($"Loaded {attempts.Count} login attempt(s) from '{path}'. {source.SkippedRecords} invalid record(s) skipped.");
                 PrintAttempts(attempts);
+
+                foreach (SecurityAlert alert in new RepeatedFailureRule().Evaluate(attempts))
+                {
+                    Console.WriteLine(alert);
+                }
             }
             catch (LoginFileException ex)
             {

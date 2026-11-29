@@ -90,6 +90,7 @@
     <Compile Include="rules\SecurityRule.cs" />
     <Compile Include="utilities\InputValidator.cs" />
     <Compile Include="utilities\Logger.cs" />
+    <Compile Include="utilities\Sorter.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />

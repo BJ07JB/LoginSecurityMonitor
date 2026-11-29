@@ -9,7 +9,7 @@ namespace LoginSecurityMonitor
     /// <summary>
     /// This shows a login attempt taken from the login data file
     /// </summary>
-    public class  LoginAttempt
+    public class  LoginAttempt : IComparable<LoginAttempt>
     {
         /// <summary>
         /// The ID of each login attempt
@@ -85,6 +85,18 @@ namespace LoginSecurityMonitor
             {
                 throw new InvalidLoginException($"IP Address '{IpAddress}' is not a valid IPv4 address", Id, "IpAddress");
             }
+        }
+
+        /// <summary>
+        /// Compares the attempts by usernames
+        /// </summary>
+        public int CompareTo(LoginAttempt other)
+        {
+            if (other == null)
+            {
+                return 1;
+            }
+            return string.Compare(Username, other.Username, StringComparison.OrdinalIgnoreCase);
         }
     }
 }
