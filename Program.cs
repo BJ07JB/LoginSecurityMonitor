@@ -103,6 +103,11 @@ namespace LoginSecurityMonitor
                 {
                     Console.WriteLine(alert);
                 }
+
+                foreach (SecurityAlert alert in new SuccessAfterFailureRule().Evaluate(attempts))
+                {
+                    Console.WriteLine(alert);
+                }
             }
             catch (LoginFileException ex)
             {
