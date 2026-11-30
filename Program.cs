@@ -44,7 +44,7 @@ namespace LoginSecurityMonitor
                         if (HasData()) Console.WriteLine("WIP: 3");
                         break;
                     case 4:
-                        if (HasData()) Console.WriteLine("WIP: 4");
+                        if (HasData()) SortData();
                         break;
                     case 5:
                         if (HasData()) Console.WriteLine("WIP: 5");
@@ -159,6 +159,58 @@ namespace LoginSecurityMonitor
             foreach (SecurityAlert alert in alerts)
             {
                 Console.WriteLine(alert);
+            }
+        }
+
+        private static void SortData()
+        {
+            Console.WriteLine("Sort by:");
+            Console.WriteLine("1) Username (A-Z)");
+            Console.WriteLine("2) Date/Time (Oldest first)");
+            Console.WriteLine("3) Number of failed attempts (most first)");
+            Console.WriteLine("4) Back");
+            int choice = InputValidator.MenuChoice("Enter your choice (1-4): ", 1, 4);
+            Console.WriteLine();
+
+            switch (choice)
+            {
+                case 1:
+                    List<LoginAttempt> byUsername = new List<LoginAttempt>(attempts);
+                    Sorter.BubbleSort(byUsername);
+                    PrintAttempts(byUsername);
+                    logger.Log("Login data sorted by username.");
+                    break;
+
+                case 2:
+                    List<LoginAttempt> byDate = new List<LoginAttempt>(attempts);
+                    Sorter.InsertionSort(byDate, (x,y) => x.Timestamp.CompareTo(y.Timestamp));
+                    PrintAttempts(byDate);
+                    logger.Log("Login data sorted by date/time.");
+                    break;
+
+                case 3:
+                    List<UserSummary> summaries = SummaryBuilder.BuildUserSummaries(attempts);
+                    Sorter.InsertionSort(summaries, (x, y) =>
+                    {
+                        int result = y.FailedAttempts.CompareTo(x.FailedAttempts);
+                        if (result != 0)
+                        {
+                            return result;
+                        }
+                        return string.Compare(x.Username, y.Username, StringComparison.OrdinalIgnoreCase);
+                    });
+
+                    Console.WriteLine($"{"Username",-10} {"Total",6} {"Failed",8}");
+                    Console.WriteLine(new string('-', 26));
+                    foreach (UserSummary summary in summaries)
+                    {
+                        Console.WriteLine(summary);
+                    }
+                    logger.Log("Users sorted by number of failed attempts.");
+                    break;
+
+                case 4:
+                    return;
             }
         }
     }

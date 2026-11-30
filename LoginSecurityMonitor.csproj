@@ -83,6 +83,7 @@
     <Compile Include="models\AlertLevel.cs" />
     <Compile Include="models\LoginAttempt.cs" />
     <Compile Include="models\SecurityAlert.cs" />
+    <Compile Include="models\UserSummary.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="rules\HighVolumeIPRule.cs" />
@@ -94,6 +95,7 @@
     <Compile Include="services\IAlertObserver.cs" />
     <Compile Include="services\LogAlertObserver.cs" />
     <Compile Include="services\SecurityAnalyser.cs" />
+    <Compile Include="services\SummaryBuilder.cs" />
     <Compile Include="utilities\InputValidator.cs" />
     <Compile Include="utilities\Logger.cs" />
     <Compile Include="utilities\Sorter.cs" />
