@@ -108,6 +108,11 @@ namespace LoginSecurityMonitor
                 {
                     Console.WriteLine(alert);
                 }
+
+                foreach(SecurityAlert alert in new HighVolumeIPRule().Evaluate(attempts))
+                {
+                    Console.WriteLine(alert);
+                }
             }
             catch (LoginFileException ex)
             {
