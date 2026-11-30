@@ -144,6 +144,7 @@ namespace LoginSecurityMonitor
             analyser.AddRule(RuleFactory.CreateRule("failed"));
             analyser.AddRule(RuleFactory.CreateRule("success_after_fail"));
             analyser.AddRule(RuleFactory.CreateRule("high_IP_volume"));
+            analyser.Register(new LogAlertObserver());
 
             alerts = analyser.Analyse(attempts);
             analysisRun = true;

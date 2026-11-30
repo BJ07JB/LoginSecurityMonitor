@@ -12,6 +12,32 @@ namespace LoginSecurityMonitor
     public class SecurityAnalyser
     {
         private readonly List<ISecurityRule> rules = new List<ISecurityRule>();
+        private readonly List<IAlertObserver> observers = new List<IAlertObserver>();
+
+        /// <summary>
+        /// Registers an observer to be told about every alert
+        /// </summary>
+        /// <param name="observer">The observer to be registered</param>
+        /// <exception cref="ArgumentNullException">Thrown if the registered observer is null</exception>
+        public void Register(IAlertObserver observer)
+        {
+            if (observer == null)
+            {
+                throw new ArgumentNullException(nameof(observer));
+            }
+            observers.Add(observer);
+        }
+        /// <summary>
+        /// Tells every registered observer about an alert
+        /// </summary>
+        /// <param name="alert">A raised alert</param>
+        private void Notify(SecurityAlert alert)
+        {
+            foreach (IAlertObserver observer in observers)
+            {
+                observer.OnAlertRaised(alert);
+            }
+        }
 
         /// <summary>
         /// Adds a rule to be run
@@ -47,6 +73,7 @@ namespace LoginSecurityMonitor
                 foreach (SecurityAlert alert in ruleAlerts)
                 {
                     allAlerts.Add(alert);
+                    Notify(alert);
                 }
             }
             return allAlerts;
