@@ -18,6 +18,8 @@ namespace LoginSecurityMonitor
 
         private static readonly Logger logger = Logger.GetInstance();
         private static List<LoginAttempt> attempts = new List<LoginAttempt>();
+        private static List<SecurityAlert> alerts = new List<SecurityAlert>();
+        private static bool analysisRun = false;
 
         static void Main(string[] args)
         {
@@ -36,7 +38,7 @@ namespace LoginSecurityMonitor
                         LoadData();
                         break;
                     case 2:
-                        if (HasData()) Console.WriteLine("WIP: 2");
+                        if (HasData()) AnalyseData();
                         break;
                     case 3:
                         if (HasData()) Console.WriteLine("WIP: 3");
@@ -96,23 +98,10 @@ namespace LoginSecurityMonitor
                 }
 
                 attempts = loaded;
+                alerts = new List<SecurityAlert>();
+                analysisRun = false;
                 logger.Log($"Loaded {attempts.Count} login attempt(s) from '{path}'. {source.SkippedRecords} invalid record(s) skipped.");
                 PrintAttempts(attempts);
-
-                foreach (SecurityAlert alert in new RepeatedFailureRule().Evaluate(attempts))
-                {
-                    Console.WriteLine(alert);
-                }
-
-                foreach (SecurityAlert alert in new SuccessAfterFailureRule().Evaluate(attempts))
-                {
-                    Console.WriteLine(alert);
-                }
-
-                foreach(SecurityAlert alert in new HighVolumeIPRule().Evaluate(attempts))
-                {
-                    Console.WriteLine(alert);
-                }
             }
             catch (LoginFileException ex)
             {
@@ -147,6 +136,29 @@ namespace LoginSecurityMonitor
                 Console.WriteLine(attempt);
             }
             Console.WriteLine($"({list.Count} record(s))");
+        }
+
+        private static void AnalyseData()
+        {
+            SecurityAnalyser analyser = new SecurityAnalyser();
+            analyser.AddRule(RuleFactory.CreateRule("failed"));
+            analyser.AddRule(RuleFactory.CreateRule("success_after_fail"));
+            analyser.AddRule(RuleFactory.CreateRule("high_IP_volume"));
+
+            alerts = analyser.Analyse(attempts);
+            analysisRun = true;
+            logger.Log($"Analysis complete: {alerts.Count} alert(s) raised.");
+
+            if (alerts.Count == 0)
+            {
+                Console.WriteLine("No suspicious activity was found.");
+                return;
+            }
+
+            foreach (SecurityAlert alert in alerts)
+            {
+                Console.WriteLine(alert);
+            }
         }
     }
 }
