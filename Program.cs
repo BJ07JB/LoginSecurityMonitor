@@ -47,7 +47,7 @@ namespace LoginSecurityMonitor
                         if (HasData()) SortData();
                         break;
                     case 5:
-                        if (HasData()) Console.WriteLine("WIP: 5");
+                        if (HasData()) ViewReport();
                         break;
                     case 6:
                         running = false;
@@ -261,6 +261,37 @@ namespace LoginSecurityMonitor
             else
             {
                 PrintAttempts(results);
+            }
+        }
+
+        /// <summary>
+        /// Shows the security report and saves it to report.txt
+        /// </summary>
+        private static void ViewReport()
+        {
+            if (!analysisRun)
+            {
+                Console.WriteLine("Analysis has not been run on this data yet. Running now...");
+                AnalyseData();
+                Console.WriteLine();
+            }
+
+            ReportGenerator generator = new ReportGenerator();
+            string report = generator.BuildReport(attempts, alerts);
+            Console.WriteLine(report);
+
+            try
+            {
+                generator.SaveReport(report, ReportFile);
+                logger.Log($"Security report saved to '{ReportFile}'.");
+            }
+            catch (IOException ex)
+            {
+                logger.LogError("The report could not be saved." + ex.Message);
+            } 
+            catch (UnauthorizedAccessException ex)
+            {
+                logger.LogError("No permission to save the report." + ex.Message);
             }
         }
     }

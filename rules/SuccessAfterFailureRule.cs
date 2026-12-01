@@ -63,7 +63,7 @@ namespace LoginSecurityMonitor
                         if (consecutiveFailures >= threshold)
                         {
                             string reason = $"Successful login at {attempt.Timestamp:dd:MM:yyyy HH:mm:ss} from {attempt.IpAddress}" +
-                                $"came after {consecutiveFailures} failed attempts. Password might have been guessed.";
+                                $" came after {consecutiveFailures} failed attempts. Password might have been guessed.";
                             alerts.Add(new SecurityAlert(Name, entry.Key, reason, AlertLevel.High, consecutiveFailures + 1));
                         }
                         consecutiveFailures = 0;
