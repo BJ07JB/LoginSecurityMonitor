@@ -94,6 +94,7 @@
     <Compile Include="rules\SuccessAfterFailureRule.cs" />
     <Compile Include="services\IAlertObserver.cs" />
     <Compile Include="services\LogAlertObserver.cs" />
+    <Compile Include="services\SearchService.cs" />
     <Compile Include="services\SecurityAnalyser.cs" />
     <Compile Include="services\SummaryBuilder.cs" />
     <Compile Include="utilities\InputValidator.cs" />

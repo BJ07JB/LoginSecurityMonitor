@@ -41,7 +41,7 @@ namespace LoginSecurityMonitor
                         if (HasData()) AnalyseData();
                         break;
                     case 3:
-                        if (HasData()) Console.WriteLine("WIP: 3");
+                        if (HasData()) SearchData();
                         break;
                     case 4:
                         if (HasData()) SortData();
@@ -211,6 +211,56 @@ namespace LoginSecurityMonitor
 
                 case 4:
                     return;
+            }
+        }
+
+        /// <summary>
+        /// Lets the user search by username (Binary Search) or IP Address (Linear Search)
+        /// </summary>
+        private static void SearchData()
+        {
+            Console.WriteLine("Search by:");
+            Console.WriteLine("1) Username");
+            Console.WriteLine("2) IP address");
+            Console.WriteLine("3) Back");
+
+            int choice = InputValidator.MenuChoice("Enter your choice (1-3): ", 1, 3);
+
+            List<LoginAttempt> results;
+            string term;
+            if (choice == 1)
+            {
+                term = InputValidator.NotEmpty("Enter Username: ");
+                List<LoginAttempt> sorted = new List<LoginAttempt>(attempts);
+                Sorter.BubbleSort(sorted);
+                results = SearchService.FindAllByUsernameSorted(sorted, term);
+            }
+            else if (choice == 2)
+            {
+                term = InputValidator.NotEmpty("Enter IP Address: ");
+                if (!InputValidator.IsValidIP(term))
+                {
+                    Console.WriteLine($"'{term}' is not a valid IPv4 address (Example: 192.168.1.20).");
+                    return;
+                }
+                results = SearchService.SearchByIP(attempts, term);
+            }
+            else
+            {
+                return;
+            }
+            // Shows the results in time order
+            Sorter.InsertionSort(results, (x,y) => x.Timestamp.CompareTo(y.Timestamp));
+
+            Console.WriteLine();
+            logger.Log($"Search for '{term}' returned {results.Count} result(s).");
+            if (results.Count == 0)
+            {
+                Console.WriteLine($"No login attempts were found for '{term}'.");
+            }
+            else
+            {
+                PrintAttempts(results);
             }
         }
     }
