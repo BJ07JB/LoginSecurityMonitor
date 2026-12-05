@@ -5,6 +5,8 @@ VisualStudioVersion = 17.14.36717.8 d17.14
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LoginSecurityMonitor", "LoginSecurityMonitor.csproj", "{ECD7C807-E768-4858-B138-C27224557413}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LoginSecurityMonitor.Tests", "LoginSecurityMonitor.Tests\LoginSecurityMonitor.Tests.csproj", "{DDE119D5-E642-4283-B18C-57F1E1184625}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,6 +17,10 @@ Global
 		{ECD7C807-E768-4858-B138-C27224557413}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{ECD7C807-E768-4858-B138-C27224557413}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{ECD7C807-E768-4858-B138-C27224557413}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DDE119D5-E642-4283-B18C-57F1E1184625}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DDE119D5-E642-4283-B18C-57F1E1184625}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DDE119D5-E642-4283-B18C-57F1E1184625}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DDE119D5-E642-4283-B18C-57F1E1184625}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
