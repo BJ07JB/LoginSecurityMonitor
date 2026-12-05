@@ -28,10 +28,10 @@ The login attempts are loaded from a JSON file. They are analysed with a set of 
 
 ## Test Data
 File : Expected Result
-logins.json : 28 records, 5 alerts
-logins_invalid_records.json : 2 loaded, 3 skipped
-logins_malformed.json : Error message but circles back to the main menu
+1. logins.json : 28 records, 5 alerts
+2. logins_invalid_records.json : 2 loaded, 3 skipped
+3. logins_malformed.json : Error message but circles back to the main menu
 
 ## Tests
-MSTest Tests in "LoginSecurityMonitor.Tests", run them with the TestExplorer
-Additionally, they run automatically on every push through Github Actions (".github/workflows/dotnet-ci.yml").
+- MSTest Tests in "LoginSecurityMonitor.Tests", run them with the TestExplorer
+- Additionally, they run automatically on every push through Github Actions (".github/workflows/dotnet-ci.yml").
